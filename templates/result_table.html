@@ -1,0 +1,18 @@
+{% if results %}
+  <table class="result-table">
+    <thead><tr>
+      <th>Date</th><th>Actual_Price/Quintal</th><th>Predicted_Price/Quintal</th>
+    </tr></thead>
+    <tbody>
+    {% for r in results %}
+      <tr>
+        <td>{{ r['Date'] }}</td>
+        <td>{{ r['Actual_Price/Quintal'] }}</td>
+        <td>{{ r['Predicted_Price/Quintal'] }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p class="muted">No predictions yet. Fill the form and click Predict.</p>
+{% endif %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="predict-wrapper">
+  <div class="left-form card">
+    <h3>System in Action</h3>
+    <form method="post">
+      <label>Commodity</label>
+      <select name="commodity" required>
+        {% for c in commodities %}<option>{{c}}</option>{% endfor %}
+      </select>
+
+      <label>State</label>
+      <select name="state">{% for s in states %}<option>{{s}}</option>{% endfor %}</select>
+
+      <label>District</label>
+      <select name="district">{% for d in districts %}<option>{{d}}</option>{% endfor %}</select>
+
+      <label>Market</label>
+      <select name="market">{% for m in markets %}<option>{{m}}</option>{% endfor %}</select>
+
+      <label>Variety</label>
+      <select name="variety">{% for v in varieties %}<option>{{v}}</option>{% endfor %}</select>
+
+      <label>Date</label>
+      <input type="date" name="date" required>
+
+      <button class="btn primary" style="margin-top:12px">Predict</button>
+    </form>
+  </div>
+
+  <div class="right-table card">
+    <h3>Results</h3>
+    {% include 'result_table.html' %}
+  </div>
+</div>
+{% endblock %}
